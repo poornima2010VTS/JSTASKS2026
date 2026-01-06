@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS DOM & Events Output</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .box { width: 120px; height: 80px; background: lightblue; margin: 10px 0; }
+    img { margin: 5px; }
+  </style>
+</head>
+
+<body>
+
+<h2 id="heading">Hello World</h2>
+<button onclick="heading.innerText='Text Changed'">1. Change Heading</button>
+
+<hr>
+
+<input onfocus="focusMsg.innerText='Input Focused'">
+<p id="focusMsg"></p>
+
+<hr>
+
+<p id="para">Change my background</p>
+<button onclick="para.style.background='yellow'">Change BG</button>
+
+<hr>
+
+<p id="month"></p>
+
+<hr>
+
+<p id="resize">Resize Text</p>
+<button onclick="resize.style.fontSize='22px'">Increase</button>
+<button onclick="resize.style.fontSize='14px'">Decrease</button>
+
+<hr>
+
+<p ondblclick="this.style.display='none'">Double-click to hide me</p>
+
+<hr>
+
+<input id="disableInput">
+<button onclick="disableInput.disabled=true">Disable Input</button>
+
+<hr>
+
+<p>Total buttons: <span id="btnCount"></span></p>
+
+<hr>
+
+<p id="italicText">Make me italic</p>
+<button onclick="italicText.style.fontStyle='italic'">Italic</button>
+
+<hr>
+
+<form onsubmit="event.preventDefault(); this.reset(); alert('Form Cleared')">
+  <input placeholder="Name">
+  <input placeholder="Email">
+  <button>Submit</button>
+</form>
+
+<hr>
+
+<div class="box" onmouseover="this.style.background='pink'">Hover me</div>
+
+<hr>
+
+<input type="range" oninput="rangeVal.innerText=this.value">
+<p>Range value: <span id="rangeVal"></span></p>
+
+<hr>
+
+<p id="boldText">Bold me</p>
+<button onclick="boldText.style.fontWeight='bold'">Bold</button>
+
+<hr>
+
+<button onclick="msg.innerText='Button Clicked'">Click</button>
+<p id="msg"></p>
+
+<hr>
+
+<input onblur="this.value=this.value.toUpperCase()" placeholder="Uppercase on blur">
+
+<hr>
+
+<input type="checkbox" onchange="if(!this.checked) alert('Checkbox unchecked')"> Check me
+
+<hr>
+
+<div id="hideDiv">Hide this div</div>
+<button onclick="hideDiv.style.display='none'">Hide Div</button>
+
+<hr>
+
+<p id="time"></p>
+
+<hr>
+
+<p id="strike">Strike through text</p>
+<button onclick="strike.style.textDecoration='line-through'">Strike</button>
+
+<hr>
+
+<img id="img" src="https://via.placeholder.com/100">
+<button onclick="img.hidden=!img.hidden">Toggle Image</button>
+
+<hr>
+
+<textarea oninput="count.innerText=this.value.length"></textarea>
+<p>Characters: <span id="count"></span></p>
+
+<hr>
+
+<button onclick="document.body.style.background='#f2f2f2'">Light Background</button>
+
+<hr>
+
+<input id="emptyCheck">
+<button onclick="if(!emptyCheck.value) alert('Input is empty')">Check Empty</button>
+
+<hr>
+
+<button onmouseup="alert('Mouse Released')">Mouse Up</button>
+
+<hr>
+
+<input oninput="this.value=this.value.replace(/[^A-Z]/g,'')" placeholder="Only A-Z">
+
+<hr>
+
+<button onclick="document.querySelectorAll('input').forEach(i=>i.disabled=false)">
+Enable All Inputs
+</button>
+
+<hr>
+
+<button onclick="document.querySelectorAll('p').forEach(p=>p.style.color='blue')">
+Change All Paragraphs
+</button>
+
+<hr>
+
+<select id="dropdown">
+  <option>Option 1</option>
+</select>
+<button onclick="dropdown.disabled=true">Disable Dropdown</button>
+
+<hr>
+
+<input id="num">
+<button onclick="if(num.value<0) alert('Negative number')">Check Number</button>
+
+<hr>
+
+<button onclick="localStorage.setItem('theme','light')">Save Theme</button>
+<button onclick="alert(localStorage.getItem('theme'))">Get Theme</button>
+
+<hr>
+
+<button onclick="this.style.cssText='background:black;color:white;padding:10px'">
+Change Multiple Styles
+</button>
+
+<hr>
+
+<button onclick="document.title='Title Changed'">Change Page Title</button>
+
+<script>
+  document.getElementById("month").innerText =
+    "Current Month: " + new Date().toLocaleString('default',{month:'long'});
+
+  setInterval(()=>{
+    time.innerText = "Time: " + new Date().toLocaleTimeString();
+  },1000);
+
+  btnCount.innerText = document.querySelectorAll("button").length;
+  
+</script>
+
+</body>
+</html>
